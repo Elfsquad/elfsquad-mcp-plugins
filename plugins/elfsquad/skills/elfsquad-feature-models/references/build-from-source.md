@@ -48,7 +48,8 @@ compare them with the result.
 
 ## Write order
 
-1. Any linked child models first (and they need publishing in the app before the parent embeds them).
+1. Any linked child models first (and they need publishing before the parent embeds them; see
+   `elfsquad-api-requests`).
 2. Search the library and create missing features with `CreateFeatures`. Texts can go in the same call: each
    feature takes a `texts` list of `{ "languageIso": "en", "type": 0, "value": "…" }`, where `type` 0 is
    Description and 1 is ExtendedDescription. There is no tool to add texts to a feature later, so include them
@@ -69,4 +70,4 @@ source asked for. A tree without its rules validates clean and still sells the w
 rules too.
 
 Report what is unfinished, by name: missing article codes, prices left at zero, rules not written, anything
-mapped by guesswork, and the steps and publish the user still has to do in the Elfsquad editor.
+mapped by guesswork, and the configurator steps and publish that are still to be done.

@@ -54,6 +54,6 @@ users configure the last published version until someone publishes again.
 - `ListConfigurationModels` lists published models only, and new configurations start from the published
   version.
 
-Publishing is not available as a tool. When the draft is ready (validation `ready`, and tested), tell the user
-to publish it in the Elfsquad editor. On an environment without versioning there is no draft: every change is
-live as soon as it is written.
+When the draft is ready (validation `ready`, and tested), publish it if the user asks you to, with `ApiWrite`
+as `elfsquad-api-requests` describes, or tell the user to publish it in the Elfsquad editor. On an
+environment without versioning there is no draft: every change is live as soon as it is written.

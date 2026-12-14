@@ -1,7 +1,7 @@
 # Elfsquad
 
 Work in [Elfsquad](https://www.elfsquad.io), the configure-price-quote (CPQ) platform, from Claude or
-ChatGPT. The plugin connects to the Elfsquad MCP server at `https://api.elfsquad.io/mcp` and adds six skills
+ChatGPT. The plugin connects to the Elfsquad MCP server at `https://api.elfsquad.io/mcp` and adds seven skills
 that tell the assistant how to use its tools:
 
 - **elfsquad-getting-started**: choose an environment, Read and Write access, errors, the documentation search
@@ -10,6 +10,7 @@ that tell the assistant how to use its tools:
 - **elfsquad-model-rules**: requires, excludes, calculated values, hide conditions and price formulas
 - **elfsquad-configurator**: configure a product, resolve conflicts, read prices
 - **elfsquad-quotations**: quotations, statuses and CRM accounts
+- **elfsquad-api-requests**: anything else in the Elfsquad API, such as publishing a model, through the API tools
 
 You sign in with your Elfsquad account. The assistant works with your own roles and permissions, and changes
 to data need Write access for MCP, which an administrator of the environment grants. Skills ask before

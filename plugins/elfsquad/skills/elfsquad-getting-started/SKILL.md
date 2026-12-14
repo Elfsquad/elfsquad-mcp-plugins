@@ -50,6 +50,7 @@ retry a `permission` error.
 - Ask the user before every tool that deletes. These are marked destructive:
   `DeleteFeatureModelNodes`, `DeleteRelationships`, `DeleteFeaturePropertyValues`, `DeleteDynamicGroups` and
   `DeleteThreeDModel`. Deletes are immediate and there is no undo.
+- Ask before every `ApiWrite` that deletes or overwrites a record, publishes a model or archives anything.
 - Ask before editing a feature (`UpdateFeatures`). A feature is shared by every feature model that uses it.
 - Nothing is transactional across calls. Each call commits on its own, so a plan that fails halfway leaves
   the earlier steps in place. Say what was done if you stop partway.
@@ -102,12 +103,17 @@ Enum fields take numbers. The schema's description lists them, for example `0=Op
 | Rules: requires, excludes, calculated values, conditions, expressions | `elfsquad-model-rules` |
 | Configure a product, read options, conflicts and prices | `elfsquad-configurator` |
 | Quotations, statuses, CRM accounts and pricing on a quote | `elfsquad-quotations` |
+| Anything no other tool covers: publishing a model, configurator steps, discounts, versions, settings, users | `elfsquad-api-requests` |
 
 ## What the tools do not cover
 
-Some work has no tool in this release: publishing a feature model, deleting a whole feature model,
-configurator steps and their layout, discounts, quotation documents, users and roles, and tenant settings.
-Tell the user it is done in the Elfsquad app. Don't claim Elfsquad cannot do it.
+Some work has no dedicated tool: publishing a feature model, deleting a whole feature model,
+configurator steps and their layout, discounts, users and roles, tenant settings, and every other entity.
+`ApiRead` and `ApiWrite` reach it through the Elfsquad API, and `elfsquad-api-requests` says how. When a
+skill says there is no tool for something, those two may still do it. Don't claim Elfsquad cannot do it.
+
+The API tools withhold a few things: passwords, credentials, two-factor and the whole-database backup and
+restore. Tell the user those are done in the Elfsquad app.
 
 The server's own instructions also describe calling the Elfsquad product API over HTTP. That route is for
 clients that run their own HTTP requests and is outside these skills.
