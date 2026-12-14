@@ -65,8 +65,9 @@ CreateFeatureModel  entity: { "rootFeatureId": "<rootFeatureId>", "nodes": [ { "
    feature is the root feature.
 4. Add the option groups and options (next section).
 
-A new model has no configurator steps, and steps cannot be created with these tools. Publishing is not a
-tool either. Both are done in the Elfsquad editor. Tell the user when they are needed.
+A new model has no configurator steps, and no dedicated tool creates them or publishes the model. Both go
+through `ApiWrite`, as `elfsquad-api-requests` describes, or the user does them in the Elfsquad editor. Tell
+the user when they are needed.
 
 ## Adding options
 

@@ -22,9 +22,12 @@ Microsoft 365 Copilot agent.
 | `elfsquad-model-rules` | Requires, excludes, calculated values, hide conditions, price formulas and expressions |
 | `elfsquad-configurator` | Starting and changing configurations, conflicts, prices, the Order Entry view |
 | `elfsquad-quotations` | Quotations, statuses, CRM accounts and the prices on a quote |
+| `elfsquad-api-requests` | Anything else in the Elfsquad API, such as publishing a model or configurator steps, with `SearchApiOperations`, `GetApiSchema`, `ApiRead` and `ApiWrite` |
 
-The skills use the MCP tools only. Work that has no tool yet (publishing a model, configurator steps,
-discounts, quotation documents, users and settings) is done in the Elfsquad app, and the skills say so.
+The skills use the MCP tools only. Work that has no dedicated tool (publishing a model, configurator steps,
+discounts, users and settings) goes through the server's API tools, which `elfsquad-api-requests` covers.
+What those tools withhold, such as passwords and credentials, is done in the Elfsquad app, and the skills
+say so.
 
 ## Signing in
 
